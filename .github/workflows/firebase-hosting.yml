@@ -30,7 +30,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/prod' && github.event_name != 'pull_request'
         with:
           name: hosting
@@ -65,7 +65,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: hosting
           path: frontend/dist
