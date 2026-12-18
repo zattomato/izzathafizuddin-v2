@@ -48,15 +48,6 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Check Firebase authorization setup
-        env:
-          PROVIDER: ${{ vars.FIREBASE_WIF_PROVIDER }}
-        run: |
-          if [[ -z "$PROVIDER" ]]; then
-            echo "::error::Set FIREBASE_WIF_PROVIDER as described in README.md, then rerun this job."
-            exit 1
-          fi
-        working-directory: .
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -72,7 +63,7 @@ jobs:
       - uses: google-github-actions/auth@v3
         with:
           project_id: personal-website-izzath
-          workload_identity_provider: ${{ vars.FIREBASE_WIF_PROVIDER }}
+          workload_identity_provider: projects/222290623260/locations/global/workloadIdentityPools/portfolio-hosting/providers/github
           service_account: hosting-deploy@personal-website-izzath.iam.gserviceaccount.com
       - name: Publish current prod build
         env:
