@@ -1,4 +1,9 @@
 /* Mobile styles */
+html {
+    position: relative;
+    min-height: 100%;
+}
+
 body {
     font-size: 12px;
     background-color: #EEEEEE;
@@ -17,4 +22,36 @@ p {
         font-size: 14px;
         background-color: #EEEEEE;
     }
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: min(8vw, 148px);
+    pointer-events: none;
+    background: url("./assets/batik-border.svg") center top / max(100%, 72px) auto repeat-y;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 10%), transparent);
+}
+
+body::before {
+    left: 0;
+}
+
+body::after {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body::before,
+    body::after {
+        animation: batik-fade-in 900ms ease-in;
+    }
+}
+
+@keyframes batik-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
