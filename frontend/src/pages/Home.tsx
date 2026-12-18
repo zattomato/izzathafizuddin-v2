@@ -21,6 +21,20 @@ export default function Home() {
                     <Experience/>
                 </FadeIn>
                 <br/>
+                <FadeIn delay={1550} transitionDuration={1850}>
+                    <section aria-labelledby="senjabrew">
+                        <h2 id="senjabrew">Senjabrew</h2>
+                        <strong>Co-Founder</strong> · May 2026 – Present
+                        <p style={{color: 'gray'}}>
+                            We bootstrapped Senjabrew. I manage the café’s finances
+                            and built our point-of-sale and operations system from scratch.
+                            Our team uses it to manage orders, track inventory, scan receipts and
+                            generate monthly profit and loss reports. I also implemented Tap to Pay
+                            so we can accept contactless payments on iPhone and Android.
+                        </p>
+                    </section>
+                </FadeIn>
+                <br/>
                 <FadeIn delay={1600} transitionDuration={1900}>
                     <Competitions/>
                 </FadeIn>

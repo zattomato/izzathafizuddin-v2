@@ -38,7 +38,7 @@ const experiences = [
     logo: FTM,
     initials: "F",
     position: "Founder & Software Engineer",
-    duration: "February 2024 - Present",
+    duration: "February 2024 - December 2026",
     note: "202403185991 (003624216-H)",
     email: "izzathafizuddin@ftmtech.com.my",
     link: "https://ftmtech.com.my",
