@@ -3,13 +3,13 @@ import logo_cropped from "../assets/izzathafizuddin-logo_small-black_cropped.png
 
 const FooterBar = () => {
     return (
-        <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+        <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
             <Grid
                 container
                 direction="row"
                 justifyContent="space-between"
                 alignItems="flex-start"
-                sx={{width: '80%', maxWidth: 600, marginBottom: 10}}
+                sx={{width: '80%', maxWidth: 600}}
             >
                 <Stack>
                     <Box sx={{marginRight: 2}}>
@@ -86,6 +86,19 @@ const FooterBar = () => {
                     </Box>
                 </Stack>
             </Grid>
+            <p
+                style={{
+                    color: 'gray',
+                    fontSize: 8,
+                    fontStyle: 'italic',
+                    textAlign: 'center',
+                    margin: '8px 0 80px',
+                }}
+            >
+                The patterns along the sides are traditional Malay batik, commonly found on clothing and textiles.
+                <br />
+                It is a small tribute to my Malay Malaysian heritage.
+            </p>
         </div>
     )
 }
