@@ -1,4 +1,5 @@
 import {Box} from "@mui/joy";
+import senjabrewLogo from "../assets/senjabrew.png";
 import IzzatHafizuddin from "../components/IzzatHafizuddin.tsx";
 import AboutMe from "../components/AboutMe.tsx";
 import Experience from "../components/Experience.tsx";
@@ -23,7 +24,20 @@ export default function Home() {
                 <br/>
                 <FadeIn delay={1550} transitionDuration={1850}>
                     <section aria-labelledby="senjabrew">
-                        <h2 id="senjabrew">Senjabrew</h2>
+                        <a
+                            href="https://www.instagram.com/senjabrew.my/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Senjabrew on Instagram (@senjabrew.my)"
+                            style={{display: 'inline-flex', alignItems: 'center', gap: 10, marginBlock: 12, color: '#61432b', textDecoration: 'none'}}
+                        >
+                            <img src={senjabrewLogo} alt="" width="44" height="44" style={{borderRadius: '50%'}}/>
+                            <div>
+                                <h2 id="senjabrew" style={{margin: 0}}>Senjabrew</h2>
+                                <span style={{textDecoration: 'underline'}}>Instagram · @senjabrew.my</span>
+                            </div>
+                        </a>
+                        <br/>
                         <strong>Co-Founder</strong> · May 2026 – Present
                         <p style={{color: 'gray'}}>
                             We bootstrapped Senjabrew. I manage the café’s finances
