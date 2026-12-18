@@ -1,5 +1,5 @@
 import {Box} from "@mui/joy";
-import senjabrewLogo from "../assets/senjabrew.png";
+import senjabrewLogo from "../assets/senjabrew.svg";
 import IzzatHafizuddin from "../components/IzzatHafizuddin.tsx";
 import AboutMe from "../components/AboutMe.tsx";
 import Experience from "../components/Experience.tsx";
