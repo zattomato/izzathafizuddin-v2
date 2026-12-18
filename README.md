@@ -1,21 +1,45 @@
-# izzathafizuddin-v2
-Izzat Hafizuddin's Personal Portfolio Website.
+# Izzat Hafizuddin’s portfolio
 
-## Firebase Hosting
+[Visit the portfolio](https://personal-website-izzath.web.app/) · [View the deployment history](https://github.com/zattomato/izzathafizuddin-v2/actions/workflows/firebase-hosting.yml)
 
-Pushes and pull requests targeting `dev` or `prod` run a clean install, npm audit
-(high and critical findings block release), lint and build in `frontend` on Node 24.
-Only pushes to `prod` and manual runs on `prod` deploy the checked build.
-The workflow compares the live homepage with the built HTML.
+This is the second version of my personal website. It brings together my work experience, the businesses I’ve helped build and projects from hackathons and innovation competitions.
 
-### One-time authorization
+Two projects on the site show how I use software to solve everyday problems. I built the point-of-sale system for [SenjaBrew MY](https://www.instagram.com/senjabrew.my/), a café I co-founded in Cyberjaya. At PayHack 2024, my team built Kira-Kira AI, a personal finance assistant that speaks Malay, Mandarin and Tamil.
 
-1. In [Google Cloud Shell](https://shell.cloud.google.com/?project=personal-website-izzath),
-   use an administrator account for `personal-website-izzath`. From the repository
-   root run `bash scripts/setup-hosting.sh`. Review the script first. It enables APIs,
-   creates a dedicated deployment account and configures Workload Identity Federation
-   for this repository's production workflow. No service account key is needed.
-2. Check that the printed provider path matches `workload_identity_provider` in
-   `.github/workflows/firebase-hosting.yml`. This identifier is public.
-3. Allow a few minutes for IAM changes. Open [Firebase Hosting](https://github.com/zattomato/izzathafizuddin-v2/actions/workflows/firebase-hosting.yml)
-   and select **Run workflow** on `prod`. Check the deployment and verification steps.
+The monochrome batik borders are a small tribute to my Malay Malaysian heritage.
+
+## Run locally
+
+The site uses React, TypeScript, Joy UI and Vite. Use Node.js 24 to match GitHub Actions. You can run the site without a Firebase account.
+
+```sh
+git clone https://github.com/zattomato/izzathafizuddin-v2.git
+cd izzathafizuddin-v2/frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Run the following commands from `frontend/`.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with ESLint |
+| `npm audit --audit-level=high` | Check dependencies and fail on high or critical advisories |
+| `npm run build` | Type-check the app and build the static site in `dist/` |
+| `npm run preview` | Serve the most recent production build locally |
+
+## Find your way around
+
+- [Home.tsx](frontend/src/pages/Home.tsx) sets the section order, spacing and fade-in timing.
+- [Experience](frontend/src/components/Experience.tsx), [Hobbies](frontend/src/components/Hobbies.tsx) and [Competitions](frontend/src/components/Competitions.tsx) contain the portfolio entries.
+- [App.css](frontend/src/App.css) controls the page styling and [batik borders](frontend/src/assets/batik-border.svg).
+
+## Releases
+
+Development happens on `dev`. The [GitHub Actions workflow](.github/workflows/firebase-hosting.yml) checks pushes and pull requests targeting `dev` or `prod`. A push to `prod` or a manual run on `prod` publishes the checked build to Firebase Hosting and compares the live homepage with the generated HTML.
+
+Maintainers can find the [one-time Firebase setup](docs/firebase-hosting.md) in the deployment guide.
+
+## License
+
+[MIT](LICENSE)
