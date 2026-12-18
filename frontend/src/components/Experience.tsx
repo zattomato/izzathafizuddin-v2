@@ -2,10 +2,38 @@ import React from "react";
 import { Avatar, Grid, Link, Stack } from "@mui/joy";
 import Digi from "../assets/Digi.jpg";
 import MoneyMatch from "../assets/MoneyMatch.png";
+import Arkema from "../assets/Arkema.png";
 import Dell from "../assets/Dell_Logo.png";
-import FTM from "../assets/FTM.jpg";
 
 const experiences = [
+  {
+    company: "Arkema",
+    logo: Arkema,
+    initials: "A",
+    position: "Full Stack Engineer",
+    duration: "December 2026 - Present",
+    note: "Global Specialty Materials and Chemicals Group",
+    link: "https://www.arkema.com/",
+  },
+  {
+    company: "Dell Technologies",
+    logo: Dell,
+    initials: "D",
+    position: "Software Engineer 2 & ITDP Malaysia Branding Lead",
+    duration: "March 2024 - August 2026",
+    note: "Global Tech Leader in Digital Transformation",
+    link: "https://www.dell.com/",
+    roles: [
+      {
+        position: "Software Engineer 2 & ITDP Malaysia Branding Lead",
+        duration: "2025 - August 2026",
+      },
+      {
+        position: "Software Engineer 1 & ITDP Malaysia Branding Co-Lead",
+        duration: "March 2024 - 2025",
+      },
+    ],
+  },
   {
     company: "Digi Telecommunications",
     logo: Digi,
@@ -23,25 +51,6 @@ const experiences = [
     duration: "June - September 2023",
     note: "Digital Remittance and Cross-border Payments Provider",
     link: "https://www.moneymatch.co/",
-  },
-  {
-    company: "Dell Technologies",
-    logo: Dell,
-    initials: "D",
-    position: "Software Engineer 2  &  ITDP Malaysia Branding Lead",
-    duration: "March 2024 - August 2026",
-    note: "Global Tech Leader in Digital Transformation",
-    link: "https://www.dell.com/",
-  },
-  {
-    company: "FTM Tech",
-    logo: FTM,
-    initials: "F",
-    position: "Founder & Software Engineer",
-    duration: "February 2024 - December 2026",
-    note: "202403185991 (003624216-H)",
-    email: "izzathafizuddin@ftmtech.com.my",
-    link: "https://ftmtech.com.my",
   },
 ];
 
@@ -73,7 +82,7 @@ const Experience = () => {
           direction="row"
           justifyContent="space-between"
           alignItems="center"
-          sx={{ marginBottom: 3 }}
+          sx={{ marginBottom: 3, py: 1.5 }}
         >
           <Grid xs={12} sm={6}>
             <a
@@ -98,6 +107,11 @@ const Experience = () => {
                   alt={exp.company}
                   src={exp.logo}
                   size={exp.company === "FTM Tech" ? "md" : "sm"}
+                  sx={
+                    exp.company === "Arkema"
+                      ? { "& img": { objectFit: "contain", padding: "3px" } }
+                      : undefined
+                  }
                 >
                   {exp.initials}
                 </Avatar>
@@ -129,26 +143,48 @@ const Experience = () => {
             <h5 style={{ color: "gray" }}>{exp.duration}</h5>
           </Grid>
           <Grid xs={12}>
-            <h5 style={{ color: "dimgray", marginTop: 2 }}>{exp.position}</h5>
-            {exp.email && (
-              <p
-                style={{
-                  color: "gray",
-                  fontSize: 12,
-                  // marginTop: 0
-                }}
-              >
-                Interested to work with us? Just e-mail me at{" "}
-                <a
-                  href={`mailto:${exp.email}`}
+            {"roles" in exp && exp.roles ? (
+              <div style={{ position: "relative", marginTop: 12, paddingLeft: 14 }}>
+                <div
                   style={{
-                    color: "#616161",
-                    textDecoration: "none",
+                    position: "absolute",
+                    left: 7,
+                    top: 7,
+                    bottom: 2,
+                    width: 1,
+                    background: "#b8b8b8",
                   }}
-                >
-                  {exp.email}
-                </a>
-              </p>
+                />
+                {exp.roles.map((role, roleIdx) => (
+                  <div
+                    key={role.position}
+                    style={{
+                      position: "relative",
+                      marginBottom: roleIdx === exp.roles.length - 1 ? 0 : 10,
+                    }}
+                  >
+                    <span
+                      style={{
+                        position: "absolute",
+                        left: -12,
+                        top: 3,
+                        width: 11,
+                        height: 11,
+                        borderRadius: "50%",
+                        background: "#616161",
+                        border: "2px solid #EEEEEE",
+                        boxSizing: "border-box",
+                      }}
+                    />
+                    <h5 style={{ color: "dimgray", margin: 0 }}>{role.position}</h5>
+                    <p style={{ color: "gray", fontSize: 10, margin: "2px 0 0" }}>
+                      {role.duration}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <h5 style={{ color: "dimgray", marginTop: 2 }}>{exp.position}</h5>
             )}
           </Grid>
         </Grid>

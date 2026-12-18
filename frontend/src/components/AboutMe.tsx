@@ -12,6 +12,9 @@ const AboutMe = () => {
             <p style={{color: 'gray'}}>
                 And when I'm not being a nerd, I like to travel!
             </p>
+            <p style={{color: 'gray', letterSpacing: '0.12em'}}>
+                🇲🇾 🇸🇬 🇹🇭 🇮🇩 🇻🇳 🇨🇳 🇯🇵 🇰🇷 🇹🇷 🇸🇦 🇬🇧
+            </p>
         </React.Fragment>
 
     )
